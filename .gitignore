@@ -1,0 +1,12 @@
+# Generated classes / IDE settings
+/build/
+/.gradle/
+/.idea/
+/out/
+*.iml
+*.class
+.DS_Store
+
+# Supplied course material: add locally from the original assignment.
+/libs/*.jar
+/heroes/

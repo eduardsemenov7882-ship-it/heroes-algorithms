@@ -1,0 +1,27 @@
+PASS: generation: game budget and type limit
+PASS: generation: attack ratio, HP tie-break, unique copies
+PASS: generation: insufficient or zero budget
+PASS: targets: left and right, gaps, dead units
+PASS: targets: empty and entirely dead
+PASS: path: shortest diagonal path, including endpoints
+PASS: path: detour, dead unit not an obstacle
+PASS: path: unreachable target, same tile, invalid coords
+PASS: path: randomized shortest-distance comparison
+PASS: battle: stronger computer begins, killed unit skips turn
+PASS: battle: alternating turns, remainder and next round
+PASS: battle: empty army, skip and no-damage guard
+PASS: battle: interruption is propagated
+PASS: battle: simultaneous defeat
+PASS: battle: full deployment, 126 units
+PASSED 15 / 15 test groups
+Ready: build/obf.jar
+LOADED: programs.GeneratePresetImpl
+LOADED: programs.SuitableForAttackUnitsFinderImpl
+LOADED: programs.UnitTargetPathFinderImpl
+LOADED: programs.SimulateBattleImpl
+PASS: battle 1, budget=1500, initial=42 vs 42, attacks=512/512, survivors=0 vs 12
+PASS: battle 2, budget=1500, initial=42 vs 42, attacks=514/514, survivors=12 vs 0
+PASS: battle 3, budget=1500, initial=42 vs 42, attacks=543/543, survivors=13 vs 0
+PASS: battle 4, budget=350, initial=7 vs 7, attacks=83/83, survivors=0 vs 1
+PASS: battle 5, budget=50, initial=1 vs 1, attacks=11/11, survivors=1 vs 0
+PASSED 5 / 5 real-library battles (game loader, real programs, no GUI)

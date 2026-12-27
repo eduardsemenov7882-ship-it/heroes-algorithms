@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+sourceSets {
+    main.java.srcDirs = ['src']
+    test.java.srcDirs = ['tests']
+}
+
+dependencies {
+    implementation files('libs/heroes_task_lib-1.0-SNAPSHOT.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    archiveFileName = 'obf.jar'
+}
+
+tasks.register('algorithmTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'AlgorithmTests'
+}
+
+tasks.named('check') {
+    dependsOn algorithmTest
+}
+
+// Проверки написаны как запускаемые Java-тесты без сторонних библиотек.
+tasks.named('test') {
+    enabled = false
+}
